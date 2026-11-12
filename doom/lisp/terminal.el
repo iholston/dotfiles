@@ -8,9 +8,6 @@
 (use-package! ghostel
   :defer t
   :init
-  ;; Ghostel's native PTY can deadlock when Zellij's startup queries create
-  ;; reply backpressure.  Keep Ghostel's renderer but let Emacs own the PTY.
-  (setq ghostel-use-native-pty nil)
   ;; Keep the required Linux renderer/parser module outside Doom's package
   ;; build tree, which `doom sync' may rebuild or purge.
   (when (eq system-type 'gnu/linux)
