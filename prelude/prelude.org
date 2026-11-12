@@ -1,0 +1,150 @@
+#+TITLE: Prelude Emacs Configuration
+#+AUTHOR: Isaac Holston
+#+STARTUP: content indent
+#+PROPERTY: header-args:emacs-lisp :comments no :tangle no
+
+This file is the source of truth. Saving it tangles the code blocks into the
+=.el= files Prelude actually loads. Do not edit the generated files by hand.
+
+Prelude loads this directory (symlinked as =~/.config/prelude-emacs/personal=)
+in two steps:
+
+1. =prelude-modules.el= first. It is a list of =require= calls that switch
+   Prelude's built-in modules on or off.
+2. Every other =.el= file in the directory, in alphabetical order.
+
+Right now there is one such file, =config.el=. When it grows, split it into
+numbered files (=10-ui.el=, =20-org.el=, ...) so the load order stays explicit.
+
+* Modules
+:PROPERTIES:
+:header-args:emacs-lisp: :tangle prelude-modules.el
+:END:
+
+Prelude's feature switches. Commented lines are available but off. Some are
+mutually exclusive (ido / ivy / vertico / helm; company / corfu).
+
+#+begin_src emacs-lisp
+;;; prelude-modules.el --- Prelude modules to load  -*- lexical-binding: t; -*-
+;;; Generated from prelude.org. Do not edit by hand.
+
+;;; General productivity tools
+;; (require 'prelude-ido)
+;; (require 'prelude-ivy)
+(require 'prelude-vertico)
+;; (require 'prelude-helm)
+;; (require 'prelude-helm-everywhere)
+(require 'prelude-company)
+;; (require 'prelude-corfu)
+;; (require 'prelude-apheleia)
+;; (require 'prelude-key-chord)
+;; (require 'prelude-eglot-booster)
+
+;;; Vim emulation
+;; (require 'prelude-evil)
+
+;;; Org-mode
+(require 'prelude-org)
+
+;;; Programming languages
+(require 'prelude-c)
+;; (require 'prelude-clojure)
+;; (require 'prelude-common-lisp)
+(require 'prelude-css)
+;; (require 'prelude-dart)
+(require 'prelude-emacs-lisp)
+;; (require 'prelude-erlang)
+;; (require 'prelude-elixir)
+;; (require 'prelude-fsharp)
+;; (require 'prelude-go)
+;; (require 'prelude-haskell)
+(require 'prelude-js)
+;; (require 'prelude-latex)
+(require 'prelude-lisp)
+;; (require 'prelude-literate-programming)
+;; (require 'prelude-lsp-mode)
+;; (require 'prelude-lua)
+;; (require 'prelude-ocaml)
+(require 'prelude-perl)
+;; (require 'prelude-python)
+;; (require 'prelude-racket)
+;; (require 'prelude-ruby)
+;; (require 'prelude-rust)
+;; (require 'prelude-scala)
+;; (require 'prelude-scheme)
+(require 'prelude-shell)
+;; (require 'prelude-scss)
+;; (require 'prelude-swift)
+;; (require 'prelude-ts)
+(require 'prelude-web)
+(require 'prelude-xml)
+(require 'prelude-yaml)
+
+;;; Misc
+;; (require 'prelude-ai)
+;; (require 'prelude-erc)
+;; (require 'prelude-forge)
+;; (require 'prelude-mistty)
+
+(provide 'prelude-modules)
+;;; prelude-modules.el ends here
+#+end_src
+
+* Config
+:PROPERTIES:
+:header-args:emacs-lisp: :tangle config.el
+:END:
+
+Personal settings, loaded after Prelude's core and modules.
+
+#+begin_src emacs-lisp
+;;; config.el --- Personal Prelude settings  -*- lexical-binding: t; -*-
+;;; Generated from prelude.org. Do not edit by hand.
+#+end_src
+
+** macOS modifiers
+
+Make the Glove80 Command key act as Control. Only affects graphical Emacs;
+other macOS apps are untouched. Option stays Meta.
+
+#+begin_src emacs-lisp
+(when (eq window-system 'ns)
+  (setq ns-command-modifier 'control
+        ns-option-modifier 'meta))
+#+end_src
+
+** Frame title
+
+Distinguish this profile from Doom and vanilla Emacs.
+
+#+begin_src emacs-lisp
+(setq frame-title-format
+      '("Prelude Emacs — " (:eval (buffer-name))))
+#+end_src
+
+** Server
+
+Own emacsclient socket so =emacsclient-prelude= never collides with Doom.
+
+#+begin_src emacs-lisp
+(unless noninteractive
+  (require 'server)
+  (setq server-name "prelude")
+  (unless (server-running-p server-name)
+    (server-start)))
+#+end_src
+
+** Footer
+
+#+begin_src emacs-lisp
+;;; config.el ends here
+#+end_src
+
+* Local variables                                                  :noexport:
+
+Tangle on every save. Emacs asks once whether to trust this; answer =!= to
+remember it.
+
+# Local Variables:
+# eval: (add-hook 'after-save-hook #'org-babel-tangle nil t)
+# End:
