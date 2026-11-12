@@ -83,6 +83,9 @@ pending command."
   (with-eval-after-load 'consult
     (consult-customize consult--source-buffer :hidden t :default nil)
     (add-to-list 'consult-buffer-sources 'persp-consult-source))
+  ;; `C-x C-b' lists the current perspective's buffers in ibuffer.
+  ;; `C-u C-x C-b' lists all of them.
+  (global-set-key (kbd "C-x C-b") #'persp-ibuffer)
   (add-hook 'kill-emacs-hook #'persp-state-save)
   (add-hook 'emacs-startup-hook
             (lambda ()
