@@ -40,4 +40,16 @@
   (unless (server-running-p server-name)
     (server-start)))
 
+(defun ih-escape ()
+  "Cancel whatever is in progress, like C-g.
+Deactivates an active region, aborts the minibuffer, or quits a
+pending command."
+  (interactive)
+  (cond ((region-active-p) (deactivate-mark))
+        ((minibufferp) (abort-minibuffers))
+        (t (keyboard-quit))))
+
+(when (display-graphic-p)
+  (global-set-key (kbd "<escape>") #'ih-escape))
+
 ;;; config.el ends here

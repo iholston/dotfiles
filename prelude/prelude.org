@@ -180,6 +180,34 @@ Own emacsclient socket so =emacsclient-prelude= never collides with Doom.
     (server-start)))
 #+end_src
 
+** Escape cancels
+
+Years of Doom muscle memory hit Escape to "get out". In plain Emacs the
+Escape key is the Meta prefix, so a stray Escape followed by =x= runs =M-x=.
+Bind the physical key to a cancel instead. Option stays Meta, so =M-x= is
+still Option-x.
+
+Deliberately not =keyboard-escape-quit=: that command also runs
+=delete-other-windows= when there is more than one window, which is a nasty
+surprise for a cancel key.
+
+Only applies in graphical Emacs. In a terminal, Escape and Meta are the same
+byte and cannot be told apart.
+
+#+begin_src emacs-lisp
+(defun ih-escape ()
+  "Cancel whatever is in progress, like C-g.
+Deactivates an active region, aborts the minibuffer, or quits a
+pending command."
+  (interactive)
+  (cond ((region-active-p) (deactivate-mark))
+        ((minibufferp) (abort-minibuffers))
+        (t (keyboard-quit))))
+
+(when (display-graphic-p)
+  (global-set-key (kbd "<escape>") #'ih-escape))
+#+end_src
+
 ** Footer
 
 #+begin_src emacs-lisp
