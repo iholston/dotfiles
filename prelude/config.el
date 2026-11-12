@@ -69,4 +69,24 @@ pending command."
 
 (define-key prelude-mode-map (kbd "C-c t") #'ih-terminal)
 
+(use-package perspective
+  :ensure t
+  :init
+  (setq persp-mode-prefix-key (kbd "C-c w")
+        persp-state-default-file
+        (expand-file-name "perspectives.el" prelude-savefile-dir))
+  (define-key prelude-mode-map (kbd "C-c w") nil)
+  (persp-mode)
+  :config
+  ;; `C-x b' lists the current perspective's buffers. `b SPC' at the prompt
+  ;; still reaches the full list.
+  (with-eval-after-load 'consult
+    (consult-customize consult--source-buffer :hidden t :default nil)
+    (add-to-list 'consult-buffer-sources 'persp-consult-source))
+  (add-hook 'kill-emacs-hook #'persp-state-save)
+  (add-hook 'emacs-startup-hook
+            (lambda ()
+              (when (file-exists-p persp-state-default-file)
+                (persp-state-load persp-state-default-file)))))
+
 ;;; config.el ends here

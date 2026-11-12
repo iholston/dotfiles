@@ -254,6 +254,49 @@ that shadows global bindings, so the override has to go in that map.
 (define-key prelude-mode-map (kbd "C-c t") #'ih-terminal)
 #+end_src
 
+** Perspectives
+
+[[https://github.com/nex3/perspective-el][perspective.el]] is the non-Doom equivalent of Doom workspaces: named
+groups of buffers, each with its own window layout. =C-x b= only shows the
+current perspective's buffers; the perspective name sits in the mode line.
+
+The prefix is =C-c w= (w for workspace). Prelude has
+=prelude-swap-meta-and-super= there, which is unneeded given the modifier
+setup above, so it's unbound first. Keys under the prefix:
+
+| =C-c w s=   | switch, or create by typing a new name |
+| =C-c w n= / =p= | next / previous (also arrows) |
+| =C-c w 1=..=9= | switch by position |
+| =C-c w r=   | rename |
+| =C-c w c=   | kill this perspective |
+| =C-c w a=   | add a buffer to this perspective |
+| =C-c w k=   | remove a buffer from this perspective |
+| =C-c w b=   | switch to a buffer in this perspective |
+
+Perspectives are saved on exit and restored at startup, like Doom does.
+
+#+begin_src emacs-lisp
+(use-package perspective
+  :ensure t
+  :init
+  (setq persp-mode-prefix-key (kbd "C-c w")
+        persp-state-default-file
+        (expand-file-name "perspectives.el" prelude-savefile-dir))
+  (define-key prelude-mode-map (kbd "C-c w") nil)
+  (persp-mode)
+  :config
+  ;; `C-x b' lists the current perspective's buffers. `b SPC' at the prompt
+  ;; still reaches the full list.
+  (with-eval-after-load 'consult
+    (consult-customize consult--source-buffer :hidden t :default nil)
+    (add-to-list 'consult-buffer-sources 'persp-consult-source))
+  (add-hook 'kill-emacs-hook #'persp-state-save)
+  (add-hook 'emacs-startup-hook
+            (lambda ()
+              (when (file-exists-p persp-state-default-file)
+                (persp-state-load persp-state-default-file)))))
+#+end_src
+
 ** Footer
 
 #+begin_src emacs-lisp
