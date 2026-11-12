@@ -59,4 +59,14 @@ pending command."
   (setq ghostel-module-directory (expand-file-name "~/.local/lib/ghostel-prelude/")
         ghostel-module-auto-install 'download))
 
+(defun ih-terminal ()
+  "Open a fresh local Ghostel terminal in the current window."
+  (interactive)
+  (let ((default-directory (if (file-remote-p default-directory)
+                               (expand-file-name "~/")
+                             default-directory)))
+    (ghostel-new)))
+
+(define-key prelude-mode-map (kbd "C-c t") #'ih-terminal)
+
 ;;; config.el ends here

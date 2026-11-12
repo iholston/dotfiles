@@ -208,7 +208,7 @@ pending command."
   (global-set-key (kbd "<escape>") #'ih-escape))
 #+end_src
 
-** Ghostel terminal
+** Ghostel
 
 [[https://github.com/dakra/ghostel][Ghostel]] is a terminal emulator built on libghostty. The Lisp package
 comes from MELPA; the renderer is a native module (=ghostel-module.dylib=)
@@ -229,6 +229,29 @@ the basics are known to work.
   :init
   (setq ghostel-module-directory (expand-file-name "~/.local/lib/ghostel-prelude/")
         ghostel-module-auto-install 'download))
+#+end_src
+
+*** Open a terminal
+
+The Doom =SPC o t= equivalent. A fresh terminal in the current window,
+starting in the current directory. From a TRAMP buffer it starts in the Mac
+home directory instead of opening a remote shell; remote sessions are
+started by hand.
+
+Replaces Prelude's =C-c t= (=crux-visit-term-buffer=, an =ansi-term=
+wrapper). Prelude binds its keys in =prelude-mode-map=, a minor-mode map
+that shadows global bindings, so the override has to go in that map.
+
+#+begin_src emacs-lisp
+(defun ih-terminal ()
+  "Open a fresh local Ghostel terminal in the current window."
+  (interactive)
+  (let ((default-directory (if (file-remote-p default-directory)
+                               (expand-file-name "~/")
+                             default-directory)))
+    (ghostel-new)))
+
+(define-key prelude-mode-map (kbd "C-c t") #'ih-terminal)
 #+end_src
 
 ** Footer
