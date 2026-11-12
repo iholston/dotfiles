@@ -81,7 +81,7 @@ pending command."
   ;; `C-x b' lists the current perspective's buffers. `b SPC' at the prompt
   ;; still reaches the full list.
   (with-eval-after-load 'consult
-    (consult-customize consult--source-buffer :hidden t :default nil)
+    (consult-customize consult-source-buffer :hidden t :default nil)
     (add-to-list 'consult-buffer-sources 'persp-consult-source))
   ;; `C-x C-b' lists the current perspective's buffers in ibuffer.
   ;; `C-u C-x C-b' lists all of them.
