@@ -91,7 +91,7 @@ mutually exclusive (ido / ivy / vertico / helm; company / corfu).
 #+end_src
 
 * Config
-:PROPERTIES:
+ :PROPERTIES:
 :header-args:emacs-lisp: :tangle config.el
 :END:
 
@@ -113,6 +113,22 @@ other macOS apps are untouched. Option stays Meta.
         ns-option-modifier 'meta))
 #+end_src
 
+** Font
+
+InconsolataGo Nerd Font at 22pt. Installed via
+=brew install --cask font-inconsolata-go-nerd-font=. Setting it through
+=default-frame-alist= covers the current frame and every future one.
+
+#+begin_src emacs-lisp
+(defvar ih-font "InconsolataGo Nerd Font-22"
+  "Default monospace font, as a NAME-SIZE string.")
+
+(when (and (display-graphic-p)
+           (find-font (font-spec :name ih-font)))
+  (add-to-list 'default-frame-alist `(font . ,ih-font))
+  (set-frame-font ih-font t t))
+#+end_src
+
 ** Frame title
 
 Distinguish this profile from Doom and vanilla Emacs.
@@ -120,6 +136,36 @@ Distinguish this profile from Doom and vanilla Emacs.
 #+begin_src emacs-lisp
 (setq frame-title-format
       '("Prelude Emacs — " (:eval (buffer-name))))
+#+end_src
+
+** Scroll the view with Command-arrows
+
+Like Vim's =C-e= / =C-y=: the viewport moves, the cursor stays put until it
+would leave the screen. Four lines per press.
+
+Because Command is remapped to Control above, the physical Cmd-↓ arrives as
+=C-<down>=. That key defaults to =forward-paragraph=, which stays available on
+=M-}= / =M-{=. The =s-= bindings are a fallback in case the modifier mapping
+changes later.
+
+#+begin_src emacs-lisp
+(defvar ih-scroll-lines 4
+  "Lines scrolled per press by `ih-scroll-view-down' and `ih-scroll-view-up'.")
+
+(defun ih-scroll-view-down ()
+  "Scroll the window so text moves up, keeping point in place when possible."
+  (interactive)
+  (scroll-up-line ih-scroll-lines))
+
+(defun ih-scroll-view-up ()
+  "Scroll the window so text moves down, keeping point in place when possible."
+  (interactive)
+  (scroll-down-line ih-scroll-lines))
+
+(dolist (key '("C-<down>" "s-<down>"))
+  (global-set-key (kbd key) #'ih-scroll-view-down))
+(dolist (key '("C-<up>" "s-<up>"))
+  (global-set-key (kbd key) #'ih-scroll-view-up))
 #+end_src
 
 ** Server

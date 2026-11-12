@@ -5,8 +5,34 @@
   (setq ns-command-modifier 'control
         ns-option-modifier 'meta))
 
+(defvar ih-font "InconsolataGo Nerd Font-22"
+  "Default monospace font, as a NAME-SIZE string.")
+
+(when (and (display-graphic-p)
+           (find-font (font-spec :name ih-font)))
+  (add-to-list 'default-frame-alist `(font . ,ih-font))
+  (set-frame-font ih-font t t))
+
 (setq frame-title-format
       '("Prelude Emacs — " (:eval (buffer-name))))
+
+(defvar ih-scroll-lines 4
+  "Lines scrolled per press by `ih-scroll-view-down' and `ih-scroll-view-up'.")
+
+(defun ih-scroll-view-down ()
+  "Scroll the window so text moves up, keeping point in place when possible."
+  (interactive)
+  (scroll-up-line ih-scroll-lines))
+
+(defun ih-scroll-view-up ()
+  "Scroll the window so text moves down, keeping point in place when possible."
+  (interactive)
+  (scroll-down-line ih-scroll-lines))
+
+(dolist (key '("C-<down>" "s-<down>"))
+  (global-set-key (kbd key) #'ih-scroll-view-down))
+(dolist (key '("C-<up>" "s-<up>"))
+  (global-set-key (kbd key) #'ih-scroll-view-up))
 
 (unless noninteractive
   (require 'server)
