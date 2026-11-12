@@ -52,4 +52,11 @@ pending command."
 (when (display-graphic-p)
   (global-set-key (kbd "<escape>") #'ih-escape))
 
+(use-package ghostel
+  :ensure t
+  :defer t
+  :init
+  (setq ghostel-module-directory (expand-file-name "~/.local/lib/ghostel-prelude/")
+        ghostel-module-auto-install 'download))
+
 ;;; config.el ends here

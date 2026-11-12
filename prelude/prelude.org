@@ -208,6 +208,29 @@ pending command."
   (global-set-key (kbd "<escape>") #'ih-escape))
 #+end_src
 
+** Ghostel terminal
+
+[[https://github.com/dakra/ghostel][Ghostel]] is a terminal emulator built on libghostty. The Lisp package
+comes from MELPA; the renderer is a native module (=ghostel-module.dylib=)
+that the package downloads on first use.
+
+The module is kept outside =elpa/= so a package upgrade cannot delete it
+while Emacs still has it mapped. =ghostel-module-auto-install= set to
+=download= fetches the prebuilt binary without prompting (there is no =zig=
+here to compile it).
+
+Start a terminal with =M-x ghostel=. Bindings and helpers come later, once
+the basics are known to work.
+
+#+begin_src emacs-lisp
+(use-package ghostel
+  :ensure t
+  :defer t
+  :init
+  (setq ghostel-module-directory (expand-file-name "~/.local/lib/ghostel-prelude/")
+        ghostel-module-auto-install 'download))
+#+end_src
+
 ** Footer
 
 #+begin_src emacs-lisp
