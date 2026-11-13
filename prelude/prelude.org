@@ -260,18 +260,24 @@ that shadows global bindings, so the override has to go in that map.
 groups of buffers, each with its own window layout. =C-x b= only shows the
 current perspective's buffers; the perspective name sits in the mode line.
 
-The prefix is =C-c w= (w for workspace). Prelude has
-=prelude-swap-meta-and-super= there, which is unneeded given the modifier
-setup above, so it's unbound first. Keys under the prefix:
+The prefix is =C-c TAB=, mirroring Doom's =SPC TAB=, and leaves =C-c w= free
+for window commands. =C-c TAB TAB= is the switcher, the one command used
+constantly: it lists every perspective and switches on selection, or
+creates one if a new name is typed. Prelude had
+=crux-indent-rigidly-and-copy-to-clipboard= on =C-c TAB=, which is unbound
+so it can't shadow the prefix; Org has =org-ctrl-c-tab=, but the perspective
+map is a minor-mode map and wins over Org's major-mode map. Keys under the
+prefix:
 
-| =C-c w s=   | switch, or create by typing a new name |
-| =C-c w n= / =p= | next / previous (also arrows) |
-| =C-c w 1=..=9= | switch by position |
-| =C-c w r=   | rename |
-| =C-c w c=   | kill this perspective |
-| =C-c w a=   | add a buffer to this perspective |
-| =C-c w k=   | remove a buffer from this perspective |
-| =C-c w b=   | switch to a buffer in this perspective |
+| =C-c TAB TAB= | list and switch, or create by typing a new name |
+| =C-c TAB s=   | same |
+| =C-c TAB n= / =p= | next / previous (also arrows) |
+| =C-c TAB 1=..=9= | switch by position |
+| =C-c TAB r=   | rename |
+| =C-c TAB c=   | kill this perspective |
+| =C-c TAB a=   | add a buffer to this perspective |
+| =C-c TAB k=   | remove a buffer from this perspective |
+| =C-c TAB b=   | switch to a buffer in this perspective |
 
 =C-x b= and =C-x C-b= both list only the current perspective's buffers.
 =b SPC= at the =C-x b= prompt, or =C-u C-x C-b=, reach the full list.
@@ -282,12 +288,13 @@ Perspectives are saved on exit and restored at startup, like Doom does.
 (use-package perspective
   :ensure t
   :init
-  (setq persp-mode-prefix-key (kbd "C-c w")
+  (setq persp-mode-prefix-key (kbd "C-c TAB")
         persp-state-default-file
         (expand-file-name "perspectives.el" prelude-savefile-dir))
-  (define-key prelude-mode-map (kbd "C-c w") nil)
+  (define-key prelude-mode-map (kbd "C-c TAB") nil)
   (persp-mode)
   :config
+  (define-key perspective-map (kbd "TAB") #'persp-switch)
   ;; `C-x b' lists the current perspective's buffers. `b SPC' at the prompt
   ;; still reaches the full list.
   (with-eval-after-load 'consult

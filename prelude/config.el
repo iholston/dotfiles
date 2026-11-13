@@ -72,12 +72,13 @@ pending command."
 (use-package perspective
   :ensure t
   :init
-  (setq persp-mode-prefix-key (kbd "C-c w")
+  (setq persp-mode-prefix-key (kbd "C-c TAB")
         persp-state-default-file
         (expand-file-name "perspectives.el" prelude-savefile-dir))
-  (define-key prelude-mode-map (kbd "C-c w") nil)
+  (define-key prelude-mode-map (kbd "C-c TAB") nil)
   (persp-mode)
   :config
+  (define-key perspective-map (kbd "TAB") #'persp-switch)
   ;; `C-x b' lists the current perspective's buffers. `b SPC' at the prompt
   ;; still reaches the full list.
   (with-eval-after-load 'consult
