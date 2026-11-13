@@ -312,48 +312,33 @@ Perspectives are saved on exit and restored at startup, like Doom does.
 
 ** Mode line
 
-The stock mode line is one left-to-right string, so a narrow window
-truncates the right end, and most of it is minor-mode lighters. doom-modeline
-lays out left and right sides independently and drops the lighters.
+The stock mode line, rearranged. It is plain text in the theme's mode-line
+face, no icons, no bold. Emacs 30 added =mode-line-format-right-align=, a
+marker after which everything is right-aligned, so a narrow window squeezes
+the gap in the middle instead of pushing the right end off screen.
 
-Left: buffer name, current perspective, git branch. Right: cursor position
-(line:column/total and percent), buffer size, major mode. Everything else is omitted. The modified flag survives as a
-small dot/disc icon before the name.
-
-doom-modeline's own =persp-name= segment supports only the =persp-mode=
-package, not =perspective.el=, so =ih-persp= below does the job in its place.
-The =main= layout is redefined rather than adding a new one, because
-doom-modeline applies =main= to every buffer when it starts.
-Perspective's own =[A|B]= list is turned off to avoid showing the name twice;
-=C-c TAB TAB= is the way to see every perspective.
-
-Icons render through =nerd-icons=, which uses the installed Symbols Nerd Font
-Mono.
+Left: modified flag (=*= modified, =-= clean, =%= read-only), buffer name,
+current perspective, git branch. Right: =line:column=, percent through the
+buffer, buffer size, major mode. Perspective's own =[A|B]= list is turned off
+since the name is already shown; =C-c TAB TAB= lists all of them.
 
 #+begin_src emacs-lisp
-(use-package nerd-icons :ensure t)
+(setq persp-show-modestring nil)
 
-(use-package doom-modeline
-  :ensure t
-  :init
-  (setq doom-modeline-buffer-file-name-style 'buffer-name
-        doom-modeline-buffer-encoding nil
-        doom-modeline-minor-modes nil
-        doom-modeline-percent-position '(-3 "%p")
-        doom-modeline-total-line-number t
-        doom-modeline-vcs-max-length 20
-        persp-show-modestring nil)
-  :config
-  (doom-modeline-def-segment ih-persp
-    "Current perspective.el name."
-    (when (and (bound-and-true-p persp-mode) (fboundp 'persp-current-name))
-      (concat " "
-              (propertize (persp-current-name) 'face 'doom-modeline-persp-name)
-              " ")))
-  (doom-modeline-def-modeline 'main
-    '(bar buffer-info ih-persp vcs)
-    '(buffer-position buffer-size major-mode))
-  (doom-modeline-mode 1))
+(setq-default mode-line-format
+              '("%e"
+                " %*  "
+                mode-line-buffer-identification
+                "   "
+                (:eval (when (bound-and-true-p persp-mode)
+                         (persp-current-name)))
+                "   "
+                (vc-mode vc-mode)
+                mode-line-format-right-align
+                "%l:%c   "
+                (-3 "%p") " of %I   "
+                mode-name
+                "  "))
 #+end_src
 
 ** Footer
