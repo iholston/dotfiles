@@ -105,8 +105,6 @@ pending command."
                 "   "
                 (vc-mode vc-mode)
                 mode-line-format-right-align
-                "%l:%c   "
-                (-3 "%p") " of %I   "
                 mode-name
                 "  "))
 

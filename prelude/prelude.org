@@ -318,8 +318,7 @@ marker after which everything is right-aligned, so a narrow window squeezes
 the gap in the middle instead of pushing the right end off screen.
 
 Left: modified flag (=*= modified, =-= clean, =%= read-only), buffer name,
-current perspective, git branch. Right: =line:column=, percent through the
-buffer, buffer size, major mode. Perspective's own =[A|B]= list is turned off
+current perspective, git branch. Right: major mode. Perspective's own =[A|B]= list is turned off
 since the name is already shown; =C-c TAB TAB= lists all of them.
 
 #+begin_src emacs-lisp
@@ -335,8 +334,6 @@ since the name is already shown; =C-c TAB TAB= lists all of them.
                 "   "
                 (vc-mode vc-mode)
                 mode-line-format-right-align
-                "%l:%c   "
-                (-3 "%p") " of %I   "
                 mode-name
                 "  "))
 #+end_src
