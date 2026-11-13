@@ -93,4 +93,28 @@ pending command."
               (when (file-exists-p persp-state-default-file)
                 (persp-state-load persp-state-default-file)))))
 
+(use-package nerd-icons :ensure t)
+
+(use-package doom-modeline
+  :ensure t
+  :init
+  (setq doom-modeline-buffer-file-name-style 'buffer-name
+        doom-modeline-buffer-encoding nil
+        doom-modeline-minor-modes nil
+        doom-modeline-percent-position '(-3 "%p")
+        doom-modeline-total-line-number t
+        doom-modeline-vcs-max-length 20
+        persp-show-modestring nil)
+  :config
+  (doom-modeline-def-segment ih-persp
+    "Current perspective.el name."
+    (when (and (bound-and-true-p persp-mode) (fboundp 'persp-current-name))
+      (concat " "
+              (propertize (persp-current-name) 'face 'doom-modeline-persp-name)
+              " ")))
+  (doom-modeline-def-modeline 'main
+    '(bar buffer-info ih-persp vcs)
+    '(buffer-position buffer-size major-mode))
+  (doom-modeline-mode 1))
+
 ;;; config.el ends here

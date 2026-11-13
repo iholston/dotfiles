@@ -310,6 +310,52 @@ Perspectives are saved on exit and restored at startup, like Doom does.
                 (persp-state-load persp-state-default-file)))))
 #+end_src
 
+** Mode line
+
+The stock mode line is one left-to-right string, so a narrow window
+truncates the right end, and most of it is minor-mode lighters. doom-modeline
+lays out left and right sides independently and drops the lighters.
+
+Left: buffer name, current perspective, git branch. Right: cursor position
+(line:column/total and percent), buffer size, major mode. Everything else is omitted. The modified flag survives as a
+small dot/disc icon before the name.
+
+doom-modeline's own =persp-name= segment supports only the =persp-mode=
+package, not =perspective.el=, so =ih-persp= below does the job in its place.
+The =main= layout is redefined rather than adding a new one, because
+doom-modeline applies =main= to every buffer when it starts.
+Perspective's own =[A|B]= list is turned off to avoid showing the name twice;
+=C-c TAB TAB= is the way to see every perspective.
+
+Icons render through =nerd-icons=, which uses the installed Symbols Nerd Font
+Mono.
+
+#+begin_src emacs-lisp
+(use-package nerd-icons :ensure t)
+
+(use-package doom-modeline
+  :ensure t
+  :init
+  (setq doom-modeline-buffer-file-name-style 'buffer-name
+        doom-modeline-buffer-encoding nil
+        doom-modeline-minor-modes nil
+        doom-modeline-percent-position '(-3 "%p")
+        doom-modeline-total-line-number t
+        doom-modeline-vcs-max-length 20
+        persp-show-modestring nil)
+  :config
+  (doom-modeline-def-segment ih-persp
+    "Current perspective.el name."
+    (when (and (bound-and-true-p persp-mode) (fboundp 'persp-current-name))
+      (concat " "
+              (propertize (persp-current-name) 'face 'doom-modeline-persp-name)
+              " ")))
+  (doom-modeline-def-modeline 'main
+    '(bar buffer-info ih-persp vcs)
+    '(buffer-position buffer-size major-mode))
+  (doom-modeline-mode 1))
+#+end_src
+
 ** Footer
 
 #+begin_src emacs-lisp
