@@ -1,0 +1,108 @@
+#+TITLE: iholston's AeroSpace Config
+#+PROPERTY: header-args:toml :tangle aerospace.toml :comments no
+
+* Intro
+
+I broke this config out because I'm moving to default emacs and wanted to make sure that my window manager keybinds don't overlap with the default emacs keybinds. Additionally, creating this doc in default emacs (instead of Doom Emacs) is also part of that learning process.
+
+* Setup
+
+After install, [[https://github.com/nikitabobko/AeroSpace][AeroSpace]] looks in =~/.config/aerospace/aerospace.toml= for configs. Because I have my own custom dotfiles usually downloaded to a random directory, I use this following command to symlink =~/.config/aerospace= to this repo's =aerospace= directory.
+
+#+begin_src sh :tangle no :results silent
+  mkdir -p "$HOME/.config"
+  ln -s "$PWD" "$HOME/.config/aerospace"
+#+end_src
+
+* General Settings
+
+The default AeroSpace settings can be found in the [[https://nikitabobko.github.io/AeroSpace/guide#default-config][default configs]]. I've only included the settings I've actually changed, as any omitted settings default to the defaults by default.
+
+#+begin_src toml
+  start-at-login = true
+  on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
+
+  [gaps]
+    inner.horizontal = 5
+    inner.vertical = 5
+    outer.left = 5
+    outer.bottom = 5
+    outer.top = 5
+    outer.right = 5
+#+end_src
+
+* Workspaces
+
+Roughly 95% of my AeroSpace use is simply swapping through "workspaces." This system is simple, I use workspaces 1-0 (based on laptop keyboard num key order) where 1-5 are attached to monitor 2 (my primary monitor) and 6-9 are on monitor 3 (secondary monitor) and 0 is always on my laptop. Alt-1 moves to workspace one and Alt-Shift-1 moves the window to workspace 1.
+
+** Workspace Assignments
+
+#+begin_src toml
+[workspace-to-monitor-force-assignment]
+  0 = 1
+  1 = [2, 1]
+  2 = [2, 1]
+  3 = [2, 1]
+  4 = [2, 1]
+  5 = [2, 1]
+  6 = [3]
+  7 = [3]
+  8 = [3]
+  9 = [3]
+#+end_src
+
+** Workspace Keybindings
+
+I've ordered this section by most used to least used keybinds. Unlike the settings, only these definitions exist. The definitions in the default config are completely overridden by these.
+
+#+begin_src toml
+  [mode.main.binding]
+    alt-0 = 'workspace 0'
+    alt-1 = 'workspace 1'
+    alt-2 = 'workspace 2'
+    alt-3 = 'workspace 3'
+    alt-4 = 'workspace 4'
+    alt-5 = 'workspace 5'
+    alt-6 = 'workspace 6'
+    alt-7 = 'workspace 7'
+    alt-8 = 'workspace 8'
+    alt-9 = 'workspace 9'
+
+    alt-shift-0 = 'move-node-to-workspace 0 --focus-follows-window'
+    alt-shift-1 = 'move-node-to-workspace 1 --focus-follows-window'
+    alt-shift-2 = 'move-node-to-workspace 2 --focus-follows-window'
+    alt-shift-3 = 'move-node-to-workspace 3 --focus-follows-window'
+    alt-shift-4 = 'move-node-to-workspace 4 --focus-follows-window'
+    alt-shift-5 = 'move-node-to-workspace 5 --focus-follows-window'
+    alt-shift-6 = 'move-node-to-workspace 6 --focus-follows-window'
+    alt-shift-7 = 'move-node-to-workspace 7 --focus-follows-window'
+    alt-shift-8 = 'move-node-to-workspace 8 --focus-follows-window'
+    alt-shift-9 = 'move-node-to-workspace 9 --focus-follows-window'
+#+end_src
+
+* Layouts
+
+Within a workspace, the layout of the windows is sometimes important. For me personally, I don't use this too often but if I'm displaying slides or something in a meeting, all the windows end up on the display and I move some of my normal apps to my laptop workspace and have it in accordion view.
+
+Many of these keybinds have been moved onto ctrl to not conflict with emacs keybinds.
+
+#+begin_src toml
+  # Layout bindings - added this comment to keep spacing consistent under [mode.main.binding]
+    alt-shift-t = "layout floating tiling"
+
+    ctrl-shift-comma = 'layout tiles horizontal vertical'
+    ctrl-shift-period = 'layout accordion horizontal vertical'
+
+    ctrl-shift-h = 'focus left'
+    ctrl-shift-j = 'focus down'
+    ctrl-shift-k = 'focus up'
+    ctrl-shift-l = 'focus right'
+
+    alt-shift-h = 'move left'
+    alt-shift-j = 'move down'
+    alt-shift-k = 'move up'
+    alt-shift-l = 'move right'
+
+    ctrl-shift-leftSquareBracket = 'resize smart -50'
+    ctrl-shift-rightSquareBracket = 'resize smart +50'
+#+end_src
