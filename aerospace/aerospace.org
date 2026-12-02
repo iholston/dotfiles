@@ -35,11 +35,11 @@ The default AeroSpace settings can be found in the [[https://nikitabobko.github.
 
 Roughly 95% of my AeroSpace use is simply swapping through "workspaces." This system is simple, I use workspaces 1-0 (based on laptop keyboard num key order) where 1-5 are attached to monitor 2 (my primary monitor) and 6-9 are on monitor 3 (secondary monitor) and 0 is always on my laptop. Alt-1 moves to workspace one and Alt-Shift-1 moves the window to workspace 1.
 
-** Workspace Assignments
+** Monitor Assignments
 
 #+begin_src toml
 [workspace-to-monitor-force-assignment]
-  0 = 1
+  0 = [1]
   1 = [2, 1]
   2 = [2, 1]
   3 = [2, 1]
@@ -51,9 +51,7 @@ Roughly 95% of my AeroSpace use is simply swapping through "workspaces." This sy
   9 = [3]
 #+end_src
 
-** Workspace Keybindings
-
-I've ordered this section by most used to least used keybinds. Unlike the settings, only these definitions exist. The definitions in the default config are completely overridden by these.
+** Keybindings
 
 #+begin_src toml
   [mode.main.binding]
@@ -82,7 +80,7 @@ I've ordered this section by most used to least used keybinds. Unlike the settin
 
 * Layouts
 
-Within a workspace, the layout of the windows is sometimes important. For me personally, I don't use this too often but if I'm displaying slides or something in a meeting, all the windows end up on the display and I move some of my normal apps to my laptop workspace and have it in accordion view.
+I don't often make use of layouts since I typically have one app/window per workspace, but occasionally it happens.
 
 Many of these keybinds have been moved onto ctrl to not conflict with emacs keybinds.
 
