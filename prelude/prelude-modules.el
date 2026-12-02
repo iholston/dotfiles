@@ -2,6 +2,7 @@
 ;;; Generated from prelude.org. Do not edit by hand.
 
 ;;; General productivity tools
+
 ;; (require 'prelude-ido)
 ;; (require 'prelude-ivy)
 (require 'prelude-vertico)
@@ -20,10 +21,10 @@
 (require 'prelude-org)
 
 ;;; Programming languages
-(require 'prelude-c)
+;; (require 'prelude-c)
 ;; (require 'prelude-clojure)
 ;; (require 'prelude-common-lisp)
-(require 'prelude-css)
+;; (require 'prelude-css)
 ;; (require 'prelude-dart)
 (require 'prelude-emacs-lisp)
 ;; (require 'prelude-erlang)
@@ -31,27 +32,27 @@
 ;; (require 'prelude-fsharp)
 ;; (require 'prelude-go)
 ;; (require 'prelude-haskell)
-(require 'prelude-js)
+;; (require 'prelude-js)
 ;; (require 'prelude-latex)
-(require 'prelude-lisp)
+;; (require 'prelude-lisp)
 ;; (require 'prelude-literate-programming)
 ;; (require 'prelude-lsp-mode)
 ;; (require 'prelude-lua)
 ;; (require 'prelude-ocaml)
-(require 'prelude-perl)
+;; (require 'prelude-perl)
 ;; (require 'prelude-python)
 ;; (require 'prelude-racket)
 ;; (require 'prelude-ruby)
 ;; (require 'prelude-rust)
 ;; (require 'prelude-scala)
 ;; (require 'prelude-scheme)
-(require 'prelude-shell)
+;; (require 'prelude-shell)
 ;; (require 'prelude-scss)
 ;; (require 'prelude-swift)
 ;; (require 'prelude-ts)
-(require 'prelude-web)
-(require 'prelude-xml)
-(require 'prelude-yaml)
+;; (require 'prelude-web)
+;; (require 'prelude-xml)
+;; (require 'prelude-yaml)
 
 ;;; Misc
 ;; (require 'prelude-ai)
